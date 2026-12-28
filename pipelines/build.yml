@@ -1,0 +1,105 @@
+# Starter pipeline
+# Start with a minimal pipeline that you can customize to build and deploy your code.
+# Add steps that build, run tests, deploy, and more:
+# https://aka.ms/yaml
+
+variables:
+  majorMinor: '1.0'
+  patch: $[counter(variables['majorMinor'], 0)]
+  imageTag: '$(majorMinor).$(patch)'
+  imageRepo: 'jrthaker24/shopflow'
+  fullImage: 'ghcr.io/$(imageRepo):$(imageTag)'   # used in build-info.json
+
+trigger:
+- none
+
+pool:
+  name: shopflow-agent-pool
+  demands: agent.name -equals agent-1
+
+stages:
+- stage: Compile
+  displayName: 'Compile Stage'
+  jobs:
+  - job: CompileJob
+    displayName: 'Compile Job'
+    pool:
+      name: shopflow-agent-pool
+      demands: agent.name -equals agent-1
+    steps:
+    - script: mvn compile
+      displayName: 'Compile-Step'
+
+- stage: Test
+  displayName: 'Test Stage'
+  jobs:
+  - job: TestJob
+    displayName: 'Compile Job'
+    pool:
+      name: shopflow-agent-pool
+      demands: agent.name -equals agent-1
+    steps:
+    - script: mvn test
+      displayName: 'Test-Step'
+
+- stage: Build
+  displayName: 'Build Stage'
+  jobs:
+  - job: BuildJob
+    displayName: 'Build Job'
+    pool:
+      name: shopflow-agent-pool
+      demands: agent.name -equals agent-1
+    steps:
+    - script: mvn package
+      displayName: 'Build-Package-Step'
+
+- stage: Docker
+  displayName: 'Docker build and push'
+  jobs:
+  - job: DockerJob
+    pool:
+      name: shopflow-agent-pool
+      demands: agent.name -equals agent-1
+    steps:
+    # Names this run after the image tag (for example 1.0.5). The release pipeline reads it.
+    - bash: echo "##vso[build.updatebuildnumber]$(imageTag)"
+      displayName: 'Name this run after the image tag'
+
+    - bash: echo "##vso[task.setvariable variable=shortSha]${BUILD_SOURCEVERSION:0:7}"
+      displayName: 'Get short commit ID'
+
+    - task: Docker@2
+      displayName: 'Build image'
+      inputs:
+        command: build
+        containerRegistry: ghcr-push
+        repository: $(imageRepo)
+        Dockerfile: Dockerfile
+        buildContext: $(Build.SourcesDirectory)
+        arguments: >-
+          --platform linux/amd64
+          --build-arg APP_VERSION=$(imageTag)
+          --build-arg GIT_SHA=$(shortSha)
+        tags: |
+          $(imageTag)
+          $(imageTag)-$(shortSha)
+
+    - task: Docker@2
+      displayName: 'Push image'
+      inputs:
+        command: push
+        containerRegistry: ghcr-push
+        repository: $(imageRepo)
+        tags: |
+          $(imageTag)
+          $(imageTag)-$(shortSha)
+
+    - bash: |
+        set -euo pipefail
+        printf '{"image":"%s","gitSha":"%s","buildId":"%s"}\n' \
+          "$(fullImage)" "$(Build.SourceVersion)" "$(Build.BuildId)" \
+          > "$(Build.ArtifactStagingDirectory)/build-info.json"
+      displayName: Write build information
+    - publish: $(Build.ArtifactStagingDirectory)/build-info.json
+      artifact: build-info

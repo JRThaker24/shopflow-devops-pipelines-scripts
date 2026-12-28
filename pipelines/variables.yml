@@ -1,0 +1,11 @@
+# Settings shared by the release and switch pipelines. No secrets here.
+variables:
+  namespace: shopflow
+  imageRepository: ghcr.io/jrthaker24/shopflow
+  # CHECK these three against your GitHub "Packages" page.
+  chartRegistry: ghcr.io/jrthaker24/charts
+  chartName: shopflow-test-helm-chart
+  chartVersion: '0.4.0'
+  # The DNS label "shopflow" is already set on your Traefik public IP.
+  publicHost: shopflow.centralindia.cloudapp.azure.com
+  publicUrl: http://shopflow.centralindia.cloudapp.azure.com

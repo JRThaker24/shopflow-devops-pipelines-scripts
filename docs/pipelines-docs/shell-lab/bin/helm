@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# A pretend helm. "upgrade --install" only writes down which image was installed.
+for word in "$@"; do
+  case "$word" in
+    image.repository=*) repo=${word#*=} ;;
+    image.tag=*) tag=${word#*=} ;;
+  esac
+done
+echo "$repo:$tag" > "$STATE/image.$3"
+echo "Release \"$3\" has been upgraded"

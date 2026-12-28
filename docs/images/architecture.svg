@@ -1,0 +1,153 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1070" viewBox="0 0 1600 1070" font-family="system-ui, -apple-system, Segoe UI, Helvetica, Arial, sans-serif">
+<defs><marker id="a-navy" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1f2a44"/></marker><marker id="a-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#1d4ed8"/></marker><marker id="a-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#15803d"/></marker><marker id="a-grey" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#596274"/></marker></defs>
+<rect x="0" y="0" width="1600" height="1070" rx="0" fill="#ffffff" stroke="none" stroke-width="1.5"/>
+<text x="40" y="52" font-size="32" fill="#1f2a44" font-weight="800" text-anchor="start">ShopFlow: from code to customer</text>
+<text x="40" y="82" font-size="16" fill="#596274" font-weight="400" text-anchor="start">Build one image, release it to the idle colour, switch users when it is proven</text>
+<text x="40" y="128" font-size="15" fill="#1f2a44" font-weight="700" text-anchor="start">Azure DevOps pipelines, run by a self-hosted agent on an Azure VM</text>
+<rect x="40" y="150" width="220" height="170" rx="12" fill="#ffffff" stroke="#1f2a44" stroke-width="1.8"/>
+<g transform="translate(133.0,166) scale(1.0625)" fill="none" stroke="#1f2a44" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="10" r="6"/><path d="M5 29c0-7 5-11 11-11s11 4 11 11"/></g>
+<text x="150.0" y="226" font-size="17" fill="#1b2130" font-weight="700" text-anchor="middle">Developer</text>
+<text x="150.0" y="249" font-size="13.5" fill="#596274" font-weight="400" text-anchor="middle">Writes code</text>
+<text x="150.0" y="268" font-size="13.5" fill="#596274" font-weight="400" text-anchor="middle">and pushes it</text>
+<circle cx="44" cy="154" r="15" fill="#1f2a44"/>
+<text x="44" y="159" font-size="14" fill="#ffffff" font-weight="700" text-anchor="middle">1</text>
+<rect x="300" y="150" width="220" height="170" rx="12" fill="#ffffff" stroke="#1f2a44" stroke-width="1.8"/>
+<g transform="translate(393.0,166) scale(1.0625)" fill="none" stroke="#1f2a44" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="7" r="3.5"/><circle cx="9" cy="25" r="3.5"/><circle cx="23" cy="11" r="3.5"/><path d="M9 10.5v11M23 14.5c0 6-8 5-13 8"/></g>
+<text x="410.0" y="226" font-size="17" fill="#1b2130" font-weight="700" text-anchor="middle">GitHub</text>
+<text x="410.0" y="249" font-size="13.5" fill="#596274" font-weight="400" text-anchor="middle">App code, pipelines,</text>
+<text x="410.0" y="268" font-size="13.5" fill="#596274" font-weight="400" text-anchor="middle">values-aks.yaml</text>
+<circle cx="304" cy="154" r="15" fill="#1f2a44"/>
+<text x="304" y="159" font-size="14" fill="#ffffff" font-weight="700" text-anchor="middle">2</text>
+<rect x="560" y="150" width="220" height="170" rx="12" fill="#ffffff" stroke="#1f2a44" stroke-width="1.8"/>
+<g transform="translate(653.0,166) scale(1.0625)" fill="none" stroke="#1f2a44" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="16" r="6"/><path d="M16 3v6M16 23v6M3 16h6M23 16h6M7 7l4 4M21 21l4 4M25 7l-4 4M11 21l-4 4"/></g>
+<text x="670.0" y="226" font-size="17" fill="#1b2130" font-weight="700" text-anchor="middle">shopflow-build</text>
+<text x="670.0" y="249" font-size="13.5" fill="#596274" font-weight="400" text-anchor="middle">Compile, test, package,</text>
+<text x="670.0" y="268" font-size="13.5" fill="#596274" font-weight="400" text-anchor="middle">Docker build and push</text>
+<circle cx="564" cy="154" r="15" fill="#1f2a44"/>
+<text x="564" y="159" font-size="14" fill="#ffffff" font-weight="700" text-anchor="middle">3</text>
+<rect x="820" y="150" width="220" height="170" rx="12" fill="#ffffff" stroke="#41307a" stroke-width="1.8"/>
+<g transform="translate(913.0,166) scale(1.0625)" fill="none" stroke="#41307a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3l12 6v14l-12 6-12-6V9zM4 9l12 6 12-6M16 15v14"/></g>
+<text x="930.0" y="226" font-size="17" fill="#1b2130" font-weight="700" text-anchor="middle">GHCR registry</text>
+<text x="930.0" y="249" font-size="13.5" fill="#596274" font-weight="400" text-anchor="middle">Image shopflow:1.0.x</text>
+<text x="930.0" y="268" font-size="13.5" fill="#596274" font-weight="400" text-anchor="middle">Helm chart 0.4.0</text>
+<circle cx="824" cy="154" r="15" fill="#41307a"/>
+<text x="824" y="159" font-size="14" fill="#ffffff" font-weight="700" text-anchor="middle">4</text>
+<rect x="1080" y="150" width="220" height="170" rx="12" fill="#ffffff" stroke="#1f2a44" stroke-width="1.8"/>
+<g transform="translate(1173.0,166) scale(1.0625)" fill="none" stroke="#1f2a44" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21V4M9 11l7-7 7 7M5 19v9h22v-9"/></g>
+<text x="1190.0" y="226" font-size="17" fill="#1b2130" font-weight="700" text-anchor="middle">shopflow-release</text>
+<text x="1190.0" y="249" font-size="13.5" fill="#596274" font-weight="400" text-anchor="middle">Helm to the idle colour,</text>
+<text x="1190.0" y="268" font-size="13.5" fill="#596274" font-weight="400" text-anchor="middle">verify and smoke test</text>
+<circle cx="1084" cy="154" r="15" fill="#1f2a44"/>
+<text x="1084" y="159" font-size="14" fill="#ffffff" font-weight="700" text-anchor="middle">5</text>
+<rect x="1340" y="150" width="220" height="170" rx="12" fill="#ffffff" stroke="#1f2a44" stroke-width="1.8"/>
+<g transform="translate(1433.0,166) scale(1.0625)" fill="none" stroke="#1f2a44" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h6l12 14h8M3 23h6l12-14h8M25 5l4 4-4 4M25 19l4 4-4 4"/></g>
+<text x="1450.0" y="226" font-size="17" fill="#1b2130" font-weight="700" text-anchor="middle">switch-ingress</text>
+<text x="1450.0" y="249" font-size="13.5" fill="#596274" font-weight="400" text-anchor="middle">latest, blue or green.</text>
+<text x="1450.0" y="268" font-size="13.5" fill="#596274" font-weight="400" text-anchor="middle">Goes back if the test fails</text>
+<circle cx="1344" cy="154" r="15" fill="#1f2a44"/>
+<text x="1344" y="159" font-size="14" fill="#ffffff" font-weight="700" text-anchor="middle">6</text>
+<path d="M266 235.0 L296 235.0" fill="none" stroke="#1f2a44" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#a-navy)"/>
+<path d="M526 235.0 L556 235.0" fill="none" stroke="#1f2a44" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#a-navy)"/>
+<path d="M786 235.0 L816 235.0" fill="none" stroke="#1f2a44" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#a-navy)"/>
+<path d="M1046 235.0 L1076 235.0" fill="none" stroke="#1f2a44" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#a-navy)"/>
+<path d="M1306 235.0 L1336 235.0" fill="none" stroke="#1f2a44" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#a-navy)"/>
+<rect x="40" y="440" width="1320" height="575" rx="18" fill="#f5f7fb" stroke="#1f2a44" stroke-width="2"/>
+<text x="62" y="468" font-size="16" fill="#1f2a44" font-weight="700" text-anchor="start">AKS cluster (Azure Kubernetes Service), namespace shopflow</text>
+<rect x="62" y="490" width="1000" height="240" rx="14" fill="#f1faf3" stroke="#15803d" stroke-width="2" stroke-dasharray="9 6"/>
+<text x="82" y="520" font-size="18" fill="#15803d" font-weight="800" text-anchor="start">GREEN slot</text>
+<text x="82" y="542" font-size="14" fill="#596274" font-weight="400" text-anchor="start">Idle. The next release goes here.</text>
+<rect x="825" y="562" width="215" height="74" rx="12" fill="#ffffff" stroke="#15803d" stroke-width="1.5"/>
+<text x="932" y="592" font-size="15" fill="#1b2130" font-weight="700" text-anchor="middle">Service shopflow-green</text>
+<text x="932" y="615" font-size="13" fill="#596274" font-weight="400" text-anchor="middle">one address for the pods</text>
+<rect x="825" y="654" width="215" height="58" rx="12" fill="#ffffff" stroke="#15803d" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="932" y="678" font-size="14" fill="#1b2130" font-weight="700" text-anchor="middle">ConfigMap</text>
+<text x="932" y="698" font-size="12.5" fill="#596274" font-weight="400" text-anchor="middle">settings, maintenance flag</text>
+<rect x="520" y="562" width="225" height="54" rx="12" fill="#ffffff" stroke="#15803d" stroke-width="1.5"/>
+<g transform="translate(532,573) scale(0.9375)" fill="none" stroke="#15803d" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3l11 6.5v13L16 29 5 22.5v-13z"/></g>
+<text x="650" y="586" font-size="14.5" fill="#1b2130" font-weight="700" text-anchor="middle">shopflow-green-0</text>
+<text x="650" y="605" font-size="12.5" fill="#596274" font-weight="400" text-anchor="middle">Spring Boot, Java 21</text>
+<rect x="215" y="562" width="230" height="54" rx="12" fill="#ffffff" stroke="#c9ced8" stroke-width="1.5"/>
+<g transform="translate(227,573) scale(0.9375)" fill="none" stroke="#596274" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="16" cy="8" rx="11" ry="4"/><path d="M5 8v16c0 2 5 4 11 4s11-2 11-4V8M5 16c0 2 5 4 11 4s11-2 11-4"/></g>
+<text x="352" y="586" font-size="14" fill="#1b2130" font-weight="700" text-anchor="middle">Azure Disk 0 (PVC)</text>
+<text x="352" y="605" font-size="12.5" fill="#596274" font-weight="400" text-anchor="middle">audit.log, kept</text>
+<path d="M520 589 L452 589" fill="none" stroke="#596274" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#a-grey)"/>
+<path d="M825 599 L785 599 L785 589 L752 589" fill="none" stroke="#15803d" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#a-green)"/>
+<rect x="520" y="628" width="225" height="54" rx="12" fill="#ffffff" stroke="#15803d" stroke-width="1.5"/>
+<g transform="translate(532,639) scale(0.9375)" fill="none" stroke="#15803d" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3l11 6.5v13L16 29 5 22.5v-13z"/></g>
+<text x="650" y="652" font-size="14.5" fill="#1b2130" font-weight="700" text-anchor="middle">shopflow-green-1</text>
+<text x="650" y="671" font-size="12.5" fill="#596274" font-weight="400" text-anchor="middle">Spring Boot, Java 21</text>
+<rect x="215" y="628" width="230" height="54" rx="12" fill="#ffffff" stroke="#c9ced8" stroke-width="1.5"/>
+<g transform="translate(227,639) scale(0.9375)" fill="none" stroke="#596274" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="16" cy="8" rx="11" ry="4"/><path d="M5 8v16c0 2 5 4 11 4s11-2 11-4V8M5 16c0 2 5 4 11 4s11-2 11-4"/></g>
+<text x="352" y="652" font-size="14" fill="#1b2130" font-weight="700" text-anchor="middle">Azure Disk 1 (PVC)</text>
+<text x="352" y="671" font-size="12.5" fill="#596274" font-weight="400" text-anchor="middle">audit.log, kept</text>
+<path d="M520 655 L452 655" fill="none" stroke="#596274" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#a-grey)"/>
+<path d="M825 599 L785 599 L785 655 L752 655" fill="none" stroke="#15803d" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#a-green)"/>
+<text x="632" y="708" font-size="13.5" fill="#15803d" font-weight="700" text-anchor="middle">StatefulSet, HPA: 2 to 5 pods at 60% CPU</text>
+<text x="82" y="620" font-size="13" fill="#596274" font-weight="700" text-anchor="start">StorageClass</text>
+<text x="82" y="639" font-size="13" fill="#596274" font-weight="400" text-anchor="start">reclaimPolicy:</text>
+<text x="82" y="658" font-size="13" fill="#596274" font-weight="400" text-anchor="start">Retain</text>
+<rect x="62" y="755" width="1000" height="240" rx="14" fill="#eef3fd" stroke="#1d4ed8" stroke-width="2"/>
+<text x="82" y="785" font-size="18" fill="#1d4ed8" font-weight="800" text-anchor="start">BLUE slot</text>
+<text x="82" y="807" font-size="14" fill="#596274" font-weight="400" text-anchor="start">Live. Shoppers are here.</text>
+<rect x="825" y="827" width="215" height="74" rx="12" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.5"/>
+<text x="932" y="857" font-size="15" fill="#1b2130" font-weight="700" text-anchor="middle">Service shopflow-blue</text>
+<text x="932" y="880" font-size="13" fill="#596274" font-weight="400" text-anchor="middle">one address for the pods</text>
+<rect x="825" y="919" width="215" height="58" rx="12" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="932" y="943" font-size="14" fill="#1b2130" font-weight="700" text-anchor="middle">ConfigMap</text>
+<text x="932" y="963" font-size="12.5" fill="#596274" font-weight="400" text-anchor="middle">settings, maintenance flag</text>
+<rect x="520" y="827" width="225" height="54" rx="12" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.5"/>
+<g transform="translate(532,838) scale(0.9375)" fill="none" stroke="#1d4ed8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3l11 6.5v13L16 29 5 22.5v-13z"/></g>
+<text x="650" y="851" font-size="14.5" fill="#1b2130" font-weight="700" text-anchor="middle">shopflow-blue-0</text>
+<text x="650" y="870" font-size="12.5" fill="#596274" font-weight="400" text-anchor="middle">Spring Boot, Java 21</text>
+<rect x="215" y="827" width="230" height="54" rx="12" fill="#ffffff" stroke="#c9ced8" stroke-width="1.5"/>
+<g transform="translate(227,838) scale(0.9375)" fill="none" stroke="#596274" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="16" cy="8" rx="11" ry="4"/><path d="M5 8v16c0 2 5 4 11 4s11-2 11-4V8M5 16c0 2 5 4 11 4s11-2 11-4"/></g>
+<text x="352" y="851" font-size="14" fill="#1b2130" font-weight="700" text-anchor="middle">Azure Disk 0 (PVC)</text>
+<text x="352" y="870" font-size="12.5" fill="#596274" font-weight="400" text-anchor="middle">audit.log, kept</text>
+<path d="M520 854 L452 854" fill="none" stroke="#596274" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#a-grey)"/>
+<path d="M825 864 L785 864 L785 854 L752 854" fill="none" stroke="#1d4ed8" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#a-blue)"/>
+<rect x="520" y="893" width="225" height="54" rx="12" fill="#ffffff" stroke="#1d4ed8" stroke-width="1.5"/>
+<g transform="translate(532,904) scale(0.9375)" fill="none" stroke="#1d4ed8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3l11 6.5v13L16 29 5 22.5v-13z"/></g>
+<text x="650" y="917" font-size="14.5" fill="#1b2130" font-weight="700" text-anchor="middle">shopflow-blue-1</text>
+<text x="650" y="936" font-size="12.5" fill="#596274" font-weight="400" text-anchor="middle">Spring Boot, Java 21</text>
+<rect x="215" y="893" width="230" height="54" rx="12" fill="#ffffff" stroke="#c9ced8" stroke-width="1.5"/>
+<g transform="translate(227,904) scale(0.9375)" fill="none" stroke="#596274" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="16" cy="8" rx="11" ry="4"/><path d="M5 8v16c0 2 5 4 11 4s11-2 11-4V8M5 16c0 2 5 4 11 4s11-2 11-4"/></g>
+<text x="352" y="917" font-size="14" fill="#1b2130" font-weight="700" text-anchor="middle">Azure Disk 1 (PVC)</text>
+<text x="352" y="936" font-size="12.5" fill="#596274" font-weight="400" text-anchor="middle">audit.log, kept</text>
+<path d="M520 920 L452 920" fill="none" stroke="#596274" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#a-grey)"/>
+<path d="M825 864 L785 864 L785 920 L752 920" fill="none" stroke="#1d4ed8" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#a-blue)"/>
+<text x="632" y="973" font-size="13.5" fill="#1d4ed8" font-weight="700" text-anchor="middle">StatefulSet, HPA: 2 to 5 pods at 60% CPU</text>
+<text x="82" y="885" font-size="13" fill="#596274" font-weight="700" text-anchor="start">StorageClass</text>
+<text x="82" y="904" font-size="13" fill="#596274" font-weight="400" text-anchor="start">reclaimPolicy:</text>
+<text x="82" y="923" font-size="13" fill="#596274" font-weight="400" text-anchor="start">Retain</text>
+<rect x="1125" y="725" width="205" height="195" rx="12" fill="#ffffff" stroke="#1f2a44" stroke-width="1.8"/>
+<g transform="translate(1210.5,741) scale(1.0625)" fill="none" stroke="#1f2a44" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3l13 13-13 13L3 16zM10 19v-3h11M18 12l4 4-4 4"/></g>
+<text x="1227.5" y="801" font-size="17" fill="#1b2130" font-weight="700" text-anchor="middle">Traefik</text>
+<text x="1227.5" y="824" font-size="13.5" fill="#596274" font-weight="400" text-anchor="middle">Ingress controller.</text>
+<text x="1227.5" y="843" font-size="13.5" fill="#596274" font-weight="400" text-anchor="middle">Ingress 'shopflow'</text>
+<text x="1227.5" y="862" font-size="13.5" fill="#596274" font-weight="400" text-anchor="middle">picks the colour.</text>
+<text x="1227.5" y="881" font-size="13.5" fill="#596274" font-weight="400" text-anchor="middle">Sticky cookie.</text>
+<path d="M1125 864 L1045 864" fill="none" stroke="#1d4ed8" stroke-width="3.4" stroke-linejoin="round" marker-end="url(#a-blue)"/>
+<path d="M1125 770 L1090 770 L1090 599 L1045 599" fill="none" stroke="#15803d" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#a-green)" stroke-dasharray="8 6"/>
+<text x="1102" y="690" font-size="13" fill="#15803d" font-weight="700" text-anchor="start">after a</text>
+<text x="1102" y="707" font-size="13" fill="#15803d" font-weight="700" text-anchor="start">switch</text>
+<rect x="1400" y="500" width="170" height="150" rx="12" fill="#ffffff" stroke="#1f2a44" stroke-width="1.8"/>
+<g transform="translate(1468.0,516) scale(1.0625)" fill="none" stroke="#1f2a44" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h24v20H4zM4 12h24M8 9h.1M12 9h.1"/></g>
+<text x="1485.0" y="576" font-size="17" fill="#1b2130" font-weight="700" text-anchor="middle">Shopper</text>
+<text x="1485.0" y="599" font-size="13.5" fill="#596274" font-weight="400" text-anchor="middle">Opens the shop</text>
+<text x="1485.0" y="618" font-size="13.5" fill="#596274" font-weight="400" text-anchor="middle">in a browser</text>
+<rect x="1400" y="750" width="170" height="150" rx="12" fill="#ffffff" stroke="#1f2a44" stroke-width="1.8"/>
+<g transform="translate(1468.0,766) scale(1.0625)" fill="none" stroke="#1f2a44" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="6" r="3.5"/><circle cx="5" cy="26" r="3.5"/><circle cx="16" cy="26" r="3.5"/><circle cx="27" cy="26" r="3.5"/><path d="M16 10v12M14 9L7 23M18 9l7 14"/></g>
+<text x="1485.0" y="826" font-size="17" fill="#1b2130" font-weight="700" text-anchor="middle">Load balancer</text>
+<text x="1485.0" y="849" font-size="13.5" fill="#596274" font-weight="400" text-anchor="middle">Azure, with a</text>
+<text x="1485.0" y="868" font-size="13.5" fill="#596274" font-weight="400" text-anchor="middle">public IP</text>
+<path d="M1485 650 L1485 742" fill="none" stroke="#1f2a44" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#a-navy)"/>
+<text x="1497" y="701" font-size="13" fill="#1f2a44" font-weight="700" text-anchor="start">HTTP</text>
+<path d="M1400 825 L1338 825" fill="none" stroke="#1f2a44" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#a-navy)"/>
+<path d="M1190 320 L1190 385 L935 385 L935 482" fill="none" stroke="#15803d" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#a-green)"/>
+<text x="1062" y="377" font-size="14" fill="#15803d" font-weight="700" text-anchor="middle">deploys to the idle colour</text>
+<path d="M1450 320 L1450 420 L1228 420 L1228 717" fill="none" stroke="#1f2a44" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#a-navy)"/>
+<text x="1240" y="408" font-size="14" fill="#1f2a44" font-weight="700" text-anchor="start">moves the Ingress</text>
+<path d="M930 320 L930 350 L640 350 L640 432" fill="none" stroke="#596274" stroke-width="2.4" stroke-linejoin="round" marker-end="url(#a-grey)" stroke-dasharray="6 5"/>
+<text x="652" y="404" font-size="14" fill="#596274" font-weight="700" text-anchor="start">AKS pulls the image with a pull secret</text>
+<text x="40" y="1050" font-size="14" fill="#596274" font-weight="400" text-anchor="start">Not built yet: rollback and maintenance pipelines, Trivy image scan, Prometheus, Grafana and Loki.</text>
+</svg>

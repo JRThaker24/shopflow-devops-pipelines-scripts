@@ -1,0 +1,14 @@
+trigger: none
+pr: none
+
+variables:
+- template: variables.yml
+
+pool:
+  name: shopflow-agent-pool
+  demands: agent.name -equals agent-1
+
+stages:
+- template: pipelines/switch-steps.yml
+  parameters:
+    target: latest

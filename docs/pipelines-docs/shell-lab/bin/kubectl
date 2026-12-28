@@ -1,0 +1,34 @@
+#!/usr/bin/env bash
+# A pretend kubectl. Its whole "cluster" is small text files in $STATE.
+set -euo pipefail
+all=$*
+
+case "$all" in
+  "get nodes"*) echo "node/aks-pretend-0" ;;
+  "get ingress"*"-o name") if [ -f "$STATE/ingress.shopflow.active-slot" ]; then echo ingress/shopflow; fi ;;
+  "get statefulset"*"-o name") if [ -f "$STATE/image.$3" ]; then echo "statefulset/$3"; fi ;;
+  "get "*annotations*) key=${all##*io/}; cat "$STATE/$2.$3.${key%\}}" 2>/dev/null || true ;;
+  "get hpa"*) echo 2 ;;
+  "get statefulset"*readyReplicas*) echo 2 ;;
+  "get statefulset"*image*) cat "$STATE/image.$3" ;;
+  "get pvc"*) echo "Bound Bound" ;;
+  "get pods "*) echo "0 0" ;;
+  "get pods,pvc"*) echo "2 pods Running, 2 PVCs Bound" ;;
+  "get endpointslices"*) slot=${all#*service-name=}; slot=${slot%% *}; echo "$slot-0 $slot-1" ;;
+  "rollout status"*) echo "rolling update complete" ;;
+  "annotate "*)
+    kind=$2; name=$3
+    for word in "$@"; do
+      note=${word#shopflow.io/}
+      case "$word" in
+        shopflow.io/*=*) echo "${note#*=}" > "$STATE/$kind.$name.${note%%=*}" ;;
+        shopflow.io/*-) rm -f "$STATE/$kind.$name.${note%-}" ;;
+      esac
+    done
+    echo "$kind/$name annotated" ;;
+  "apply -f -")
+    sed -n 's/.*active-slot: "\(.*\)"/\1/p' > "$STATE/ingress.shopflow.active-slot"
+    echo "ingress/shopflow configured" ;;
+  "port-forward "*) image=$(cat "$STATE/image.${4#service/}"); exec python3 "$LAB/shop.py" 18080 "${image##*:}" ;;
+  *) echo "pretend kubectl does not know: $all" >&2; exit 1 ;;
+esac

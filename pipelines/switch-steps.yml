@@ -1,0 +1,28 @@
+# Shared by the three switch pipelines. Independent of the build.
+parameters:
+- name: target        # latest | blue | green
+  type: string
+
+stages:
+- stage: Switch
+  displayName: Switch traffic to ${{ parameters.target }}
+  jobs:
+  # A "deployment" job is tied to an environment, where you can add a manual approval:
+  # Pipelines > Environments > shopflow-live > Approvals and checks.
+  - deployment: Switch
+    environment: shopflow-live
+    strategy:
+      runOnce:
+        deploy:
+          steps:
+          - checkout: self
+          - task: Kubernetes@1
+            displayName: Log in to AKS
+            inputs:
+              connectionType: Kubernetes Service Connection
+              kubernetesServiceEndpoint: aks-shopflow
+              command: login
+          - bash: bash pipelines/scripts/release.sh check-cluster
+            displayName: Make sure this is AKS
+          - bash: bash pipelines/scripts/switch-ingress.sh "${{ parameters.target }}"
+            displayName: Verify, switch and smoke test

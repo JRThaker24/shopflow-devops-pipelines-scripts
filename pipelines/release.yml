@@ -1,0 +1,86 @@
+# Release pipeline: puts one image on the colour that is NOT serving users.
+# It never moves user traffic. Run a switch pipeline for that.
+trigger: none
+
+resources:
+  pipelines:
+  - pipeline: build            # short name, used as resources.pipeline.build.*
+    source: shopflow-build     # CHANGE to the name of your build pipeline in Azure DevOps
+
+parameters:
+- name: imageTag
+  displayName: Image tag ("latest-build" means the newest successful build)
+  type: string
+  default: latest-build
+
+variables:
+- template: variables.yml
+
+pool:
+  name: shopflow-agent-pool
+  demands: agent.name -equals agent-1
+
+stages:
+- stage: Deploy
+  displayName: Deploy to inactive slot
+  jobs:
+  - job: Deploy
+    timeoutInMinutes: 30
+    steps:
+    - checkout: self
+    - task: Kubernetes@1
+      displayName: Log in to AKS
+      inputs:
+        connectionType: Kubernetes Service Connection
+        kubernetesServiceEndpoint: aks-shopflow
+        command: login
+    - bash: bash pipelines/scripts/release.sh check-cluster
+      displayName: Make sure this is AKS
+    - task: Docker@2
+      displayName: Log in to GHCR
+      inputs:
+        command: login
+        containerRegistry: ghcr-pull
+    - bash: bash pipelines/scripts/release.sh resolve-tag
+      displayName: Choose the image tag and check it exists
+      env:
+        REQUESTED_TAG: ${{ parameters.imageTag }}
+        BUILD_RUN_NAME: $(resources.pipeline.build.runName)
+    - bash: |
+        set -euo pipefail
+        helm pull "oci://$(chartRegistry)/$(chartName)" --version "$(chartVersion)" \
+          --untar --untardir "$(Agent.TempDirectory)/chart"
+      displayName: Download the chart from GHCR
+      env:
+        HELM_REGISTRY_CONFIG: $(DOCKER_CONFIG)/config.json
+    - bash: kubectl create namespace "$(namespace)" --dry-run=client -o yaml | kubectl apply -f -
+      displayName: Create the namespace if missing
+    - task: KubernetesManifest@1
+      displayName: Give AKS the GHCR pull secret
+      inputs:
+        action: createSecret
+        connectionType: kubernetesServiceConnection
+        kubernetesServiceConnection: aks-shopflow
+        namespace: $(namespace)
+        secretType: dockerRegistry
+        secretName: ghcr-pull-secret
+        dockerRegistryEndpoint: ghcr-pull
+    - bash: bash pipelines/scripts/release.sh pick-slot
+      displayName: Find the inactive slot
+    - bash: bash pipelines/scripts/release.sh deploy
+      displayName: Deploy with Helm
+      env:
+        CHART_DIR: $(Agent.TempDirectory)/chart/$(chartName)
+    - bash: bash pipelines/scripts/release.sh verify
+      displayName: Verify pods, volumes and probes
+    - bash: bash pipelines/scripts/smoke-test.sh slot "$SLOT" "$TAG"
+      displayName: Smoke test the new slot
+    - bash: bash pipelines/scripts/release.sh record
+      displayName: Record the deployment
+    - publish: $(Build.ArtifactStagingDirectory)/deployment.json
+      artifact: deployment
+    - bash: |
+        kubectl get pods,pvc -n "$(namespace)"
+        kubectl get events -n "$(namespace)" --sort-by=.lastTimestamp | tail -30
+      displayName: Show cluster state after a failure
+      condition: failed()

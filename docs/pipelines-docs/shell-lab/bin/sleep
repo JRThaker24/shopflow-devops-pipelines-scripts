@@ -1,0 +1,3 @@
+#!/usr/bin/env bash
+# A pretend sleep, so that you do not wait a minute when a test fails.
+exec /bin/sleep 0.2
